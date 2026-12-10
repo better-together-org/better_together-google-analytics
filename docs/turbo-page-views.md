@@ -23,6 +23,7 @@ events". It can also be set through the Admin API (`pageChangesEnabled: false`).
 |-------|---------|
 | First load, link click, form redirect, back or forward (Turbo) | one `page_view` |
 | Anchor-only change on the same page | no |
+| Link prefetched on hover but not clicked | no (the page's scripts do not run) |
 | Turbo frame navigation without `data-turbo-action="advance"` | no (URL does not change) |
 | Turbo stream updates | no |
 | Visit cancelled by another `turbo:before-visit` listener | no, and measurement stays on |
@@ -31,4 +32,4 @@ events". It can also be set through the Admin API (`pageChangesEnabled: false`).
 ## Checking it
 
 Load the site in a browser with the collect endpoint stubbed, click through several pages and
-confirm one `page_view` per URL. In management-tool: `scripts/ga_hit_probe.py`.
+confirm one `page_view` per URL.
