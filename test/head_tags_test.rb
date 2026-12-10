@@ -240,6 +240,28 @@ class BetterTogetherGoogleAnalyticsTrackingExclusionTest < Minitest::Test
     assert_includes js, "gtag('event', 'page_view'"
   end
 
+  def test_cancelled_turbo_visits_restore_measurement
+    js = HeadTags.bootstrap_js('G-TEST123')
+
+    assert_includes js, 'event.defaultPrevented'
+    assert_includes js, 'function restore()'
+  end
+
+  def test_page_views_report_the_previous_view_as_referrer_and_ignore_anchors
+    js = HeadTags.bootstrap_js('G-TEST123')
+
+    assert_includes js, 'page_referrer'
+    assert_includes js, "split('#')[0]"
+  end
+
+  def test_first_view_sent_while_denied_is_sent_again_on_consent
+    with_consent = HeadTags.bootstrap_js('G-TEST123', consent_required: true)
+
+    assert_includes with_consent, 'window.btGaGranted = false;'
+    assert_includes with_consent, 'sentDenied && granted()'
+    refute_includes HeadTags.bootstrap_js('G-TEST123'), 'sentDenied && granted()'
+  end
+
   def test_do_not_track_flag_is_only_set_when_requested
     assert_includes HeadTags.bootstrap_js('G-TEST123', respect_dnt: true), 'var dnt = (navigator.doNotTrack'
     assert_includes HeadTags.bootstrap_js('G-TEST123'), 'var dnt = false;'

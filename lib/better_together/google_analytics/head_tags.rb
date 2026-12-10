@@ -114,10 +114,12 @@ module BetterTogether
       def consent_js(policy_version = nil)
         <<~JS.strip
           gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+          window.btGaGranted = false;
           (function() {
             var policyVersion = #{policy_version.to_json};
             function update(c) {
               c = c || {};
+              window.btGaGranted = c.analytics === true;
               gtag('consent', 'update', {
                 analytics_storage: c.analytics ? 'granted' : 'denied',
                 ad_storage: c.marketing ? 'granted' : 'denied',
@@ -150,7 +152,7 @@ module BetterTogether
           #{consent_js(policy_version) if consent_required}
           gtag('js', new Date());
           gtag('config', #{gtag_id.to_json}, #{config});
-          #{VisitScript.render(gtag_id, respect_dnt)}
+          #{VisitScript.render(gtag_id, respect_dnt, consent_mode: consent_required)}
           window.addEventListener('better_together:share', function(event) {
             var detail = event && event.detail ? event.detail : {};
             var method = detail.platform;
