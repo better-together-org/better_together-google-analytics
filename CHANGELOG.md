@@ -4,6 +4,10 @@ All notable changes to this gem are recorded here. Format: Keep a Changelog, ver
 
 ## [Unreleased]
 
+### Fixed
+- Turbo navigation: a visit cancelled by another listener (such as the unsaved-changes prompt) no longer leaves measurement switched off; each view reports the previous view as `page_referrer`; anchor-only changes are not new views; a first view sent while analytics consent was denied is sent again when the visitor grants it.
+- Documented that the data stream's "page changes based on browser history events" must be off, because it adds a second `page_view` to every Turbo visit (`docs/turbo-page-views.md`).
+
 ### Added
 - Respects Community Engine's `third_party_tracking_allowed?`: no tag on conversations, private records, sign-in and token pages. Page views are sent per Turbo visit after checking the `bt-third-party-tracking` meta tag, with token parameters removed from the reported address and `ga-disable-<id>` set while a visit is in flight.
 - LICENSE (LGPL-3.0-or-later, matching the gemspec).
