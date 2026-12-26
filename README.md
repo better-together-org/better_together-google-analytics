@@ -92,3 +92,13 @@ Design notes are in `docs/per-platform-analytics.md`. Changes are recorded in `C
 ## License
 
 LGPL-3.0-or-later, see `LICENSE`.
+
+## Running the specs
+
+The specs boot Community Engine's dummy app at the commit pinned by `CE_REF` in the `Gemfile`:
+
+```bash
+bin/dc build test
+bin/dc-setup                        # create the test database (once)
+bin/dc-run bundle exec rspec spec
+```
